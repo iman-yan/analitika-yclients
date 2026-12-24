@@ -1,0 +1,22 @@
+# Пользовательские данные и секреты (НЕ загружать на GitHub!)
+*.json
+*.log
+*.xls
+*.xlsx
+*.png
+
+# Рабочие папки филиалов, отчётов, бэкапов и кэша иконок
+Отчеты/
+Backups/
+Филиалы/
+assets/
+
+# Временные файлы Python и сборки .exe
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.exe
+*.tmp
+_apply_update.bat
