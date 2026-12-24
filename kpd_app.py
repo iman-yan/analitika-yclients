@@ -86,7 +86,7 @@ ka.REPORTS_DIR = REPORTS_DIR
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 APP_NAME = getattr(ka, "APP_NAME", "Аналитика")
-APP_VERSION = getattr(ka, "APP_VERSION", "2.23.1")
+APP_VERSION = getattr(ka, "APP_VERSION", "2.23.2")
 APP_DEVELOPER = getattr(ka, "APP_DEVELOPER", "Iman Yanturin")
 APP_DEVELOPER_TG = getattr(ka, "APP_DEVELOPER_TG", "@imanuil")
 APP_DEVELOPER_TG_URL = getattr(ka, "APP_DEVELOPER_TG_URL", "https://t.me/imanuil")
@@ -1945,7 +1945,9 @@ class SidebarPageHost(tk.Frame):
 
 
 class ScrollableFrame(ttk.Frame):
-    """Прокручиваемый контейнер для списков мастеров и цен."""
+    """Прокручиваемый контейнер для списков мастеров, услуг и настроек (поддерживает вложенную прокрутку)."""
+
+    _wheel_bound_roots = set()
 
     def __init__(self, parent, height=260, *args, **kwargs):
         super().__init__(parent, *args, **kwargs)
@@ -1961,37 +1963,97 @@ class ScrollableFrame(ttk.Frame):
 
         self.inner.bind("<Configure>", self._on_frame_configure)
         self.canvas.bind("<Configure>", self._on_canvas_configure)
-        self.canvas.bind("<Enter>", self._bind_mousewheel)
-        self.canvas.bind("<Leave>", self._unbind_mousewheel)
+        self._ensure_global_mousewheel()
+
+    def _ensure_global_mousewheel(self):
+        try:
+            root = self.winfo_toplevel().nametowidget(".")
+        except Exception:
+            root = self
+        key = id(root)
+        if key in ScrollableFrame._wheel_bound_roots:
+            return
+        ScrollableFrame._wheel_bound_roots.add(key)
+        for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            try:
+                root.bind_all(seq, ScrollableFrame._global_mousewheel_dispatch, add="+")
+            except Exception:
+                pass
+
+    @staticmethod
+    def _event_scroll_delta(event) -> int:
+        if getattr(event, "num", None) == 4:
+            return -1
+        if getattr(event, "num", None) == 5:
+            return 1
+        d = getattr(event, "delta", 0) or 0
+        if not d:
+            return 0
+        if sys.platform.startswith("win"):
+            steps = int(-1 * (d / 120))
+            if steps == 0:
+                steps = -1 if d > 0 else 1
+            return steps
+        if sys.platform == "darwin":
+            return int(-1 * d)
+        return -1 if d > 0 else 1
+
+    @staticmethod
+    def _global_mousewheel_dispatch(event):
+        delta = ScrollableFrame._event_scroll_delta(event)
+        if delta == 0:
+            return None
+
+        w = None
+        try:
+            w = event.widget.winfo_containing(event.x_root, event.y_root)
+        except Exception:
+            w = None
+        if w is None:
+            w = getattr(event, "widget", None)
+        if isinstance(w, str):
+            try:
+                w = event.widget.nametowidget(w)
+            except Exception:
+                return None
+
+        cur = w
+        while cur is not None:
+            try:
+                cls = cur.winfo_class()
+            except Exception:
+                break
+            # Не мешаем прокрутке открытого выпадающего списка Combobox (popdown Listbox)
+            if cls == "Listbox" and "popdown" in str(cur).lower():
+                return None
+            # Если курсор над Text / Listbox / Treeview, который сам умеет прокручиваться — уступаем ему
+            if cls in ("Text", "Listbox", "Treeview"):
+                try:
+                    first, last = cur.yview()
+                    if (last - first) < 0.999 and ((delta < 0 and first > 0.001) or (delta > 0 and last < 0.999)):
+                        return None
+                except Exception:
+                    return None
+            if isinstance(cur, ScrollableFrame):
+                try:
+                    if cur.canvas.winfo_exists():
+                        first, last = cur.canvas.yview()
+                        if (last - first) < 0.999 and ((delta < 0 and first > 0.001) or (delta > 0 and last < 0.999)):
+                            cur.canvas.yview_scroll(delta, "units")
+                            return "break"
+                except tk.TclError:
+                    pass
+            # Не передаём прокрутку из всплывающего окна (Toplevel) в родительское окно
+            if isinstance(cur, (tk.Toplevel, tk.Tk)):
+                break
+            cur = getattr(cur, "master", None)
+        return None
 
     def _on_frame_configure(self, _event=None):
         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
 
     def _on_canvas_configure(self, event):
         self.canvas.itemconfig(self.inner_id, width=event.width)
-
-    def _on_mousewheel(self, event):
-        try:
-            if not self.canvas.winfo_exists():
-                return
-            if sys.platform.startswith("win"):
-                delta = int(-1 * (event.delta / 120))
-            elif sys.platform == "darwin":
-                delta = int(-1 * event.delta)
-            else:
-                delta = -1 if event.num == 4 else 1
-            self.canvas.yview_scroll(delta, "units")
-        except tk.TclError:
-            pass
-
-    def _bind_mousewheel(self, _event=None):
-        self.canvas.bind_all("<MouseWheel>", self._on_mousewheel)
-
-    def _unbind_mousewheel(self, _event=None):
-        try:
-            self.canvas.unbind_all("<MouseWheel>")
-        except tk.TclError:
-            pass
 
     def set_bg(self, color: str):
         try:
@@ -5115,6 +5177,13 @@ class KPDApplication(_TK_BASE_CLS):
             style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"))
 
         self.configure(bg=p["bg"])
+        # Отключаем случайную смену значения в закрытых выпадающих списках (ttk.Combobox) колёсиком мыши,
+        # чтобы при прокрутке страниц и таблиц роли/категории не сбивались
+        for _wheel_seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            try:
+                self.unbind_class("TCombobox", _wheel_seq)
+            except Exception:
+                pass
         self._update_theme_button()
 
     def _center_window(self):
@@ -8506,6 +8575,7 @@ class KPDApplication(_TK_BASE_CLS):
             ),
             style="Muted.TLabel",
             justify="left",
+            wraplength=740,
         ).pack(anchor="w", pady=(0, 6))
 
         self.tg_contacts_scroll = ScrollableFrame(roles_box, height=160)

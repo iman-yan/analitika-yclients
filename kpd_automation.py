@@ -44,7 +44,7 @@ TELEGRAM_CONTACTS_FILE = Path("telegram_contacts.json")
 TELEGRAM_LOG_FILE = Path("telegram_log.json")
 REPORTS_DIR = Path("Отчеты")
 APP_NAME = "Аналитика"
-APP_VERSION = "2.23.1"
+APP_VERSION = "2.23.2"
 APP_DEVELOPER = "Iman Yanturin"
 APP_DEVELOPER_TG = "@imanuil"
 APP_DEVELOPER_TG_URL = "https://t.me/imanuil"
@@ -202,6 +202,13 @@ YCLIENTS_HELP_RETENTION_URL = "https://support.yclients.ru/45-46-386--statistika
 CANCEL_COMMANDS = {"q", "й", "назад", "отмена", "меню", "menu", "back"}
 
 VERSION_HISTORY = [
+    (
+        "v 2.23.2",
+        [
+            ("Исправлено", "случайное переключение выпадающих списков колёсиком мыши при прокрутке (роли контактов в «Настройки → Telegram-бот», категории услуг в «Услуги и КПД» и др.): прокрутка над закрытым списком теперь плавно листает страницу/таблицу, а не меняет выбранное значение"),
+            ("Улучшено", "прокрутка вложенных списков (например, списка контактов Telegram внутри вкладки настроек): при достижении верха или низа внутреннего списка прокрутка автоматически передаётся внешней странице, плюс исправлен перенос строки-подсказки над списком контактов"),
+        ],
+    ),
     (
         "v 2.23.1",
         [
