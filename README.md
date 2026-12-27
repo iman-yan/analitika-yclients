@@ -1,7 +1,7 @@
 # Аналитика YCLIENTS
 
 <p align="left">
-  <img src="https://img.shields.io/badge/version-3.2.6-3757FF?style=for-the-badge" alt="Version 3.2.6" />
+  <img src="https://img.shields.io/github/v/release/iman-yan/analitika-yclients?style=for-the-badge&color=3757FF&label=version" alt="Latest Release" />
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=for-the-badge" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-10B981?style=for-the-badge" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/UI-Liquid%20Glass-8B5CF6?style=for-the-badge" alt="Liquid Glass UI" />
