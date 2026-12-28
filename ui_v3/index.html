@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аналитика v 3.2 — YCLIENTS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-light" data-wallpaper="cobalt">
+  <div class="app-shell">
+    <!-- Liquid Glass Live Wallpaper Layer (v 3.2.8) -->
+    <div class="liquid-bg" aria-hidden="true">
+      <div class="lg-orb lg-orb-1"></div>
+      <div class="lg-orb lg-orb-2"></div>
+      <div class="lg-orb lg-orb-3"></div>
+      <div class="lg-mesh"></div>
+    </div>
+    <svg class="bg-watermark" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+      <path d="M 195 36 L 265 36 L 378 368 L 298 368 L 268 278 L 152 278 L 122 368 L 46 368 Z M 176 210 L 244 210 L 210 108 Z" fill="var(--wm-base)" />
+      <path d="M 272 288 L 352 288 L 378 368 L 298 368 Z" fill="var(--wm-accent)" />
+    </svg>
+
+    <!-- Excel & Analytics Blueprint Watermark (fills bottom-left & bottom-right harmoniously, v 3.2.8) -->
+    <svg class="bg-watermark-chart" viewBox="0 0 1280 280" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="wmAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--wm-chart-accent)" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="var(--wm-chart-accent)" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="wmBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--wm-chart-accent)" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="var(--wm-chart-bar)" stop-opacity="0.06" />
+        </linearGradient>
+        <linearGradient id="wmFadeTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+          <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+        </linearGradient>
+        <mask id="wmBlueprintMask">
+          <rect x="0" y="0" width="1280" height="280" fill="url(#wmFadeTop)" />
+        </mask>
+      </defs>
+
+      <g mask="url(#wmBlueprintMask)">
+        <!-- Full-width Excel Spreadsheet Grid (Columns A..K, Rows 01..06) -->
+        <g stroke="var(--wm-grid)" stroke-width="1">
+          <!-- Vertical column lines (step = 110px starting at x=46) -->
+          <line x1="46"   y1="26" x2="46"   y2="280" />
+          <line x1="156"  y1="26" x2="156"  y2="280" />
+          <line x1="266"  y1="26" x2="266"  y2="280" />
+          <line x1="376"  y1="26" x2="376"  y2="280" />
+          <line x1="486"  y1="26" x2="486"  y2="280" />
+          <line x1="596"  y1="26" x2="596"  y2="280" />
+          <line x1="706"  y1="26" x2="706"  y2="280" />
+          <line x1="816"  y1="26" x2="816"  y2="280" />
+          <line x1="926"  y1="26" x2="926"  y2="280" />
+          <line x1="1036" y1="26" x2="1036" y2="280" />
+          <line x1="1146" y1="26" x2="1146" y2="280" />
+          <line x1="1256" y1="26" x2="1256" y2="280" />
+
+          <!-- Horizontal row lines (step = 40px) -->
+          <line x1="10" y1="52"  x2="1272" y2="52" />
+          <line x1="10" y1="92"  x2="1272" y2="92" />
+          <line x1="10" y1="132" x2="1272" y2="132" />
+          <line x1="10" y1="172" x2="1272" y2="172" />
+          <line x1="10" y1="212" x2="1272" y2="212" />
+          <line x1="10" y1="252" x2="1272" y2="252" />
+        </g>
+
+        <!-- Excel Column Headers (A..K) & Row Indices (01..06) -->
+        <g fill="var(--wm-text)" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="600" opacity="0.72">
+          <text x="101"  y="42" text-anchor="middle">A</text>
+          <text x="211"  y="42" text-anchor="middle">B</text>
+          <text x="321"  y="42" text-anchor="middle">C</text>
+          <text x="431"  y="42" text-anchor="middle">D</text>
+          <text x="541"  y="42" text-anchor="middle">E</text>
+          <text x="651"  y="42" text-anchor="middle">F</text>
+          <text x="761"  y="42" text-anchor="middle">G</text>
+          <text x="871"  y="42" text-anchor="middle">H</text>
+          <text x="981"  y="42" text-anchor="middle">I</text>
+          <text x="1091" y="42" text-anchor="middle">J</text>
+          <text x="1201" y="42" text-anchor="middle">K</text>
+
+          <text x="28" y="76"  text-anchor="middle">01</text>
+          <text x="28" y="116" text-anchor="middle">02</text>
+          <text x="28" y="156" text-anchor="middle">03</text>
+          <text x="28" y="196" text-anchor="middle">04</text>
+          <text x="28" y="236" text-anchor="middle">05</text>
+          <text x="28" y="272" text-anchor="middle">06</text>
+        </g>
+
+        <!-- Left Side: Formula Bar Pill ("fx  = КПД(Услуги / Завершённые) ≥ 1.50") -->
+        <g>
+          <rect x="46" y="57" width="430" height="30" rx="8" fill="var(--wm-cell-fill)" stroke="var(--wm-grid)" stroke-width="1" />
+          <rect x="52" y="62" width="28" height="20" rx="6" fill="var(--wm-chart-accent)" opacity="0.18" />
+          <text x="66" y="76" text-anchor="middle" fill="var(--wm-chart-accent)" font-family="Georgia, serif" font-style="italic" font-size="12" font-weight="700" opacity="0.88">fx</text>
+          <text x="92" y="76" fill="var(--wm-text)" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="11.5" font-weight="600" opacity="0.86">= КПД(Услуги / Завершённые)  ≥ 1.50</text>
+        </g>
+
+        <!-- Left Side: Active Excel Formula Cells with classic selection box + corner handle -->
+        <g font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="11" font-weight="600">
+          <!-- Row 02: =SUM(Допы) + mini inline data bar -->
+          <text x="58"  y="116" fill="var(--wm-text)" opacity="0.72">=SUM(Допы)</text>
+          <text x="168" y="116" fill="var(--wm-text)" opacity="0.65">143 шт.</text>
+          <rect x="276" y="106" width="88" height="12" rx="6" fill="var(--wm-chart-bar)" opacity="0.55" />
+          <rect x="276" y="106" width="64" height="12" rx="6" fill="var(--wm-chart-accent)" opacity="0.34" />
+          <text x="388" y="116" fill="var(--wm-chart-accent)" opacity="0.78">72%</text>
+
+          <!-- Row 03: Highlighted Active Excel Cell (B3: КПД = 1.52) with green/accent focus border & fill-handle -->
+          <text x="58"  y="156" fill="var(--wm-text)" opacity="0.72">КПД салона</text>
+          <rect x="156" y="132" width="110" height="40" fill="var(--wm-chart-accent)" opacity="0.10" />
+          <rect x="156.75" y="132.75" width="108.5" height="38.5" stroke="var(--wm-chart-accent)" stroke-width="1.5" opacity="0.68" />
+          <rect x="262.5" y="168.5" width="6.5" height="6.5" rx="1" fill="var(--wm-chart-accent)" opacity="0.85" />
+          <text x="211" y="156" text-anchor="middle" fill="var(--wm-chart-accent)" font-size="12" font-weight="700" opacity="0.92">КПД = 1.52</text>
+          <text x="278" y="156" fill="var(--wm-text)" opacity="0.68">+0.08 ▲</text>
+          <text x="388" y="156" fill="var(--wm-text)" opacity="0.62">Норма ✓</text>
+
+          <!-- Row 04: Average check & retention formulas -->
+          <text x="58"  y="196" fill="var(--wm-text)" opacity="0.70">=СРЗНАЧ(Чек)</text>
+          <text x="168" y="196" fill="var(--wm-text)" opacity="0.64">2 240 ₽</text>
+          <text x="278" y="196" fill="var(--wm-text)" opacity="0.68">Возвр. 65%</text>
+          <text x="388" y="196" fill="var(--wm-text)" opacity="0.60">Полка ₽</text>
+
+          <!-- Row 05: Conditional bonus formula + mini sparkline -->
+          <text x="58"  y="236" fill="var(--wm-text)" opacity="0.68">=ЕСЛИ(КПД&gt;=1.5; "+10%"; "+5%")</text>
+          <polyline points="282,240 302,235 322,238 342,226 364,222" stroke="var(--wm-chart-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.68" />
+          <circle cx="364" cy="222" r="3" fill="var(--wm-chart-accent)" opacity="0.85" />
+          <text x="388" y="236" fill="var(--wm-chart-accent)" opacity="0.76">KPI 100%</text>
+
+          <!-- Row 06: Bottom subtle totals formula -->
+          <text x="58"  y="270" fill="var(--wm-text)" opacity="0.56">ИТОГО</text>
+          <text x="168" y="270" fill="var(--wm-text)" opacity="0.56">=SUM(C2:C12)</text>
+          <text x="278" y="270" fill="var(--wm-text)" opacity="0.52">YCLIENTS.xls</text>
+        </g>
+
+        <!-- Dashed KPI Target Line across the chart side (Цель КПД 1.50) -->
+        <line x1="486" y1="112" x2="1264" y2="112" stroke="var(--wm-chart-accent)" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.46" />
+        <rect x="494" y="99" width="76" height="17" rx="5" fill="var(--wm-cell-fill)" stroke="var(--wm-chart-accent)" stroke-width="0.9" opacity="0.78" />
+        <text x="532" y="111" text-anchor="middle" fill="var(--wm-chart-accent)" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="9.5" font-weight="700" opacity="0.88">Цель 1.50</text>
+
+        <!-- Center -> Right: Rounded Column Bars aligned with Excel grid columns -->
+        <rect x="514"  y="206" width="54" height="74"  rx="10" fill="var(--wm-chart-bar)" opacity="0.65" />
+        <rect x="624"  y="182" width="54" height="98"  rx="10" fill="var(--wm-chart-bar)" opacity="0.72" />
+        <rect x="734"  y="164" width="54" height="116" rx="10" fill="var(--wm-chart-bar)" opacity="0.78" />
+        <rect x="844"  y="134" width="54" height="146" rx="10" fill="url(#wmBarGrad)"     opacity="0.88" />
+        <rect x="954"  y="146" width="54" height="134" rx="10" fill="var(--wm-chart-bar)" opacity="0.82" />
+        <rect x="1064" y="96"  width="54" height="184" rx="10" fill="var(--wm-chart-bar)" opacity="0.86" />
+        <rect x="1174" y="66"  width="54" height="214" rx="10" fill="url(#wmBarGrad)"     opacity="0.96" />
+
+        <!-- Smooth Rising Analytics Area + Trend Spline (starts cleanly from the grid seam x=486) -->
+        <path d="M 486 218 C 540 206, 590 176, 651 174 C 712 172, 748 144, 871 124 C 950 112, 1005 128, 1091 88 C 1142 64, 1175 56, 1201 52 C 1228 48, 1252 58, 1274 64 L 1274 280 L 486 280 Z" fill="url(#wmAreaGrad)" />
+        <path d="M 486 218 C 540 206, 590 176, 651 174 C 712 172, 748 144, 871 124 C 950 112, 1005 128, 1091 88 C 1142 64, 1175 56, 1201 52 C 1228 48, 1252 58, 1274 64" stroke="var(--wm-chart-accent)" stroke-width="2.4" stroke-linecap="round" opacity="0.76" />
+
+        <!-- Key Data Nodes + Subtle Numeric Labels -->
+        <g font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--wm-chart-accent)">
+          <circle cx="651"  cy="174" r="4"   opacity="0.72" />
+          <text   x="651"   y="162"  text-anchor="middle" opacity="0.68">1.30</text>
+
+          <circle cx="871"  cy="124" r="4.5" opacity="0.80" />
+          <text   x="871"   y="108"  text-anchor="middle" opacity="0.74">1.46</text>
+
+          <circle cx="1091" cy="88"  r="4.5" opacity="0.86" />
+          <text   x="1091"  y="75"   text-anchor="middle" opacity="0.78">1.56</text>
+
+          <circle cx="1201" cy="52"  r="11"  opacity="0.18" />
+          <circle cx="1201" cy="52"  r="5"   opacity="0.92" />
+          <text   x="1201"  y="37"   text-anchor="middle" opacity="0.86">1.71</text>
+        </g>
+      </g>
+    </svg>
+
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-badge">A</div>
+        <div style="min-width:0;">
+          <div class="brand-title">Аналитика</div>
+          <div class="brand-sub" id="sb-salon">YCLIENTS</div>
+        </div>
+        <span class="brand-ver" id="sb-ver">v 3.2.8</span>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button class="nav-btn active" data-view="shift" data-tip="Смена (пульт администратора)|Ежедневный экран на весь день: фактические новые клиенты (журнал для сверки с YCLIENTS), отзывы 5★, игра смены и фокус дня.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>Смена</span>
+        </button>
+        <button class="nav-btn" data-view="main" data-tip="Отчёт и КПД|Загрузка .xls, ввод завершённых записей, расчёт КПД и выгрузка итогового Excel.">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>Отчёт и КПД</span>
+        </button>
+        <button class="nav-btn" data-view="reports" data-tip="Сводки и отчёты|Доски допов и косметики, точки роста, отзывы 5★, личные карточки (+₽), темп месяца и сеть.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+          <span>Сводки и отчёты</span>
+        </button>
+        <button class="nav-btn" data-view="tools" data-tip="Инструменты|Гонка, Блиц / Easy Money, Дуэли, Бинго 3×3, Термометр, Аллея славы, Разбор 1-на-1, Симулятор и Лист А4.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Инструменты</span>
+        </button>
+        <button class="nav-btn" data-view="races" data-tip="Заезды месяца|4 параллельных зачёта, загрузка смен и ассортимента из YCLIENTS, Командный котёл и итоги в Word.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span>Заезды месяца</span>
+        </button>
+        <button class="nav-btn" data-view="yearly" data-tip="Динамика за год|График КПД по месяцам, сводный марафон на 2–3 месяца и годовой отчёт Excel.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Динамика за год</span>
+        </button>
+        <button class="nav-btn" data-view="services" data-tip="Услуги и КПД|Каталог услуг, вкладка «Нормы и премии» и вкладка «Алиасы и игнор» (переименования и исключения услуг из .xls).">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          <span>Услуги и КПД</span>
+        </button>
+        <button class="nav-btn" data-view="settings" data-tip="Настройки|Основные параметры и бренд, Telegram-бот и контакты, исключения сотрудников, бэкапы и обновления.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-role-box" id="sidebar-role-box"></div>
+
+      <div class="sidebar-sec">
+        <div class="sidebar-sec-label">Филиалы</div>
+        <div id="branch-list"></div>
+        <button class="branch-item branch-add" id="btn-add-branch" data-tip="Добавить филиал|Создаёт отдельную базу и отчёты для нового филиала, копируя текущий каталог услуг.">
+          <span class="branch-dot">+</span>
+          <span>Добавить филиал...</span>
+        </button>
+      </div>
+
+      <div class="sidebar-meters" id="sidebar-meters"></div>
+
+      <div class="sidebar-foot">
+        <button class="pill-subtle" id="btn-open-guide" data-tip="Гид админа|Шпаргалка для нового администратора: ритм работы по дням и описание всех инструментов."><img class="apple-ico" src="/icons/question.png" alt="" /> Гид админа</button>
+        <button class="pill-subtle" id="btn-open-help" data-tip="Справка YCLIENTS|Где скачивать выгрузки в YCLIENTS, включая настройку кастомного отчёта товаров."><img class="apple-ico" src="/icons/help.png" alt="" /> Справка YCLIENTS</button>
+        <button class="sig-footer-btn" onclick="openFeedbackModal()" data-tip="Связаться с разработчиком|Отправить идею, вопрос или сообщение об ошибке в @imanuil.">Iman Yanturin · @imanuil</button>
+      </div>
+    </aside>
+
+    <!-- Floating Dynamic Pill (Smooth Liquid Glass Status Island) -->
+    <div class="dynamic-pill" id="dynamic-pill" role="status" aria-live="polite">
+      <button class="dp-main" id="dp-main-btn" onclick="onDynamicPillClick()" data-tip="Живой пульс смены|Кликните, чтобы быстро перейти к смене или отчёту.">
+        <span class="dp-dot" id="dp-dot"></span>
+        <span class="dp-text" id="dp-text">Аналитика v 3.2.8</span>
+      </button>
+      <span class="dp-sep"></span>
+      <button class="dp-cmd-btn" onclick="openCmdPalette()" data-tip="Командная палитра (Ctrl+K)|Быстрый поиск по разделам, мастерам, играм и действиям.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Ctrl+K</span>
+      </button>
+    </div>
+
+    <main class="main-area" id="main-area"></main>
+  </div>
+
+  <div class="modal-backdrop" id="info-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="info-modal-title">Справка</div>
+        <button class="btn-circle" onclick="closeModal('info-modal')" data-tip="Закрыть (Esc)">✕</button>
+      </div>
+      <div class="modal-body" id="info-modal-body"></div>
+      <div class="modal-foot" id="info-modal-foot">
+        <span></span>
+        <button class="btn-ghost-pill" onclick="closeModal('info-modal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="v3-tooltip" id="v3-tooltip" role="tooltip"></div>
+  <div class="modal-backdrop" id="png-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="png-modal-title">Предпросмотр PNG</div>
+        <button class="btn-circle" onclick="closeModal('png-modal')" data-tip="Закрыть (Esc)">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="png-stage">
+          <img id="png-modal-img" src="" alt="PNG preview" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="card-toolbar-group">
+          <button class="btn-primary-pill" id="btn-png-copy" data-tip="Копировать картинку|Копирует изображение в буфер обмена — можно сразу вставить в Telegram (Ctrl+V)."><img class="apple-ico" src="/icons/clipboard.png" alt="" /> Копировать картинку (Ctrl+C)</button>
+          <button class="btn-ghost-pill" id="btn-png-save" data-tip="Сохранить PNG|Сохраняет готовую карточку в выбранную папку на компьютере.">💾 Сохранить PNG...</button>
+          <button class="btn-ghost-pill" id="btn-png-tg" data-tip="Отправить в рабочий чат|Сразу публикует эту PNG-карточку в подключённый рабочий чат Telegram."><svg class="tg-ico" viewBox="0 0 24 24" fill="none"><circle class="tg-ico-ring" cx="12" cy="12" r="11" fill="#229ED9"/><path d="M17.3 7.6L15.1 17.5c-.16.72-.6.9-1.22.56l-3.36-2.48-1.62 1.56c-.18.18-.33.33-.68.33l.24-3.42 6.23-5.63c.27-.24-.06-.38-.42-.14L6.57 13.1 3.25 12.06c-.72-.22-.74-.72.15-1.07l12.97-5c.6-.22 1.12.14.93 1.61z" fill="#FFFFFF"/></svg> В рабочий чат</button>
+        </div>
+        <button class="btn-ghost-pill" onclick="closeModal('png-modal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram Preview & Confirm Modal (prevents accidental sends, v 3.2.8) -->
+  <div class="modal-backdrop" id="tg-confirm-modal" onclick="onTgConfirmBackdropClick(event)">
+    <div class="modal-card" style="width:min(700px, 94vw);">
+      <div class="modal-head">
+        <div class="modal-title" id="tg-confirm-title" style="display:flex;align-items:center;gap:8px;"><svg class="tg-ico" viewBox="0 0 24 24" fill="none"><circle class="tg-ico-ring" cx="12" cy="12" r="11" fill="#229ED9"/><path d="M17.3 7.6L15.1 17.5c-.16.72-.6.9-1.22.56l-3.36-2.48-1.62 1.56c-.18.18-.33.33-.68.33l.24-3.42 6.23-5.63c.27-.24-.06-.38-.42-.14L6.57 13.1 3.25 12.06c-.72-.22-.74-.72.15-1.07l12.97-5c.6-.22 1.12.14.93 1.61z" fill="#FFFFFF"/></svg> Предпросмотр отправки в Telegram</div>
+        <button class="btn-circle" onclick="closeTgConfirmModal()" data-tip="Отмена (Esc)">✕</button>
+      </div>
+      <div class="modal-body" id="tg-confirm-body"></div>
+      <div class="modal-foot">
+        <div class="card-toolbar-group">
+          <button class="btn-primary-pill" id="btn-tg-confirm-send" onclick="execTgConfirmSend()"><svg class="tg-ico" viewBox="0 0 24 24" fill="none"><circle class="tg-ico-ring" cx="12" cy="12" r="11" fill="#229ED9"/><path d="M17.3 7.6L15.1 17.5c-.16.72-.6.9-1.22.56l-3.36-2.48-1.62 1.56c-.18.18-.33.33-.68.33l.24-3.42 6.23-5.63c.27-.24-.06-.38-.42-.14L6.57 13.1 3.25 12.06c-.72-.22-.74-.72.15-1.07l12.97-5c.6-.22 1.12.14.93 1.61z" fill="#FFFFFF"/></svg> Подтвердить и отправить</button>
+        </div>
+        <button class="btn-ghost-pill" onclick="closeTgConfirmModal()">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liquid Glass Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-modal" onclick="onCmdBackdropClick(event)">
+    <div class="cmd-card" role="dialog" aria-label="Командная палитра">
+      <div class="cmd-input-row">
+        <svg class="cmd-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="cmd-input" id="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Введите команду, раздел, игру или имя мастера..." oninput="onCmdInput(this.value)" onkeydown="onCmdKeydown(event)" />
+        <span class="cmd-kbd">Esc</span>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> выбор</span>
+        <span><kbd>Enter</kbd> открыть / выполнить</span>
+        <span><kbd>Ctrl</kbd>+<kbd>K</kbd> палитра</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="russia_map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
